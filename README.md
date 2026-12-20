@@ -7,6 +7,11 @@ Any calendar app that can publish an iCalendar (`.ics`) feed, such as Google Cal
 Recurring events, moved meetings and one-off exceptions are all handled by the calendar, so there is no cron syntax to learn and the schedule can be changed from a phone.
 Because the calendar is shared over the internet, each script can be signed, and an unsigned or changed script is refused instead of run.
 
+![A terminal running main.py: it waits for each event, prints the output of its onStart() and onEnd(), and refuses one event with an invalid signature](docs/images/run.png)
+
+The image above is a real run against a small test calendar, with signing on.
+`Lights` and `CO2` overlap, `Feed` repeats, and the event whose script was changed after it was signed is refused with an invalid signature instead of run.
+
 This is a small prototype (about 175 lines, written in April 2025).
 The same idea later became [AquariumIcal](https://github.com/HGinnerup/AquariumIcal), where an ESP32 reads a Google calendar to switch relays, LED colours and a feeding motor.
 
